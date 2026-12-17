@@ -4,7 +4,8 @@ on:
   push:
     branches:
       - "**"
-  # LET THE PIPELINE TRIGGER ON A PUSH TO ALL BRANCHES
+  release:
+    types: [published]
 
 env:
   CONTAINER_REPOSITORY: quay.io/tomklskns # PUT YOUR OWN USERNAME HERE
@@ -29,6 +30,9 @@ jobs:
         id: meta
         with:
           images: quay.io/tomklskns/alm-workshop
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
