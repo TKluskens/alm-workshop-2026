@@ -24,6 +24,10 @@ spec:
         - name: workshop
           image: quay.io/tomklskns/alm-workshop:1.0.0
           imagePullPolicy: Always
+          env:
+            # Default SweaterScore (1-10), used when a request does not set one
+            - name: DEFAULT_SWEATER_SCORE
+              value: "8"
           ports:
             - containerPort: 3000
               protocol: TCP
